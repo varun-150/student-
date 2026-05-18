@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background-primary: #07111A;
+  --color-background-secondary: #0D1722;
+  --color-background-elevated: #111D2B;
+  --color-text-primary: #F5F7FA;
+  --color-text-secondary: #A8B3C2;
+  --color-accent: #B8E3FF;
+  --color-accent-secondary: #7CB9E8;
+  --color-accent-glow: rgba(184, 227, 255, 0.08);
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-success: #AEE6B8;
+  --color-highlight: #FFD9A0;
+}
+
+@layer base {
+  body {
+    @apply bg-background-primary text-text-primary font-sans antialiased selection:bg-accent/30 selection:text-white font-light;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight font-light;
+  }
+}
+
+.glass-panel {
+  @apply bg-background-elevated/40 backdrop-blur-xl border border-white/[0.06];
+}
+
+.premium-card {
+  @apply rounded-[32px] bg-background-secondary border border-white/[0.08] transition-all duration-700 hover:border-accent/30;
+}
+
+.premium-gradient-text {
+  @apply bg-gradient-to-br from-white via-white to-accent bg-clip-text text-transparent;
+}
+
+.ambient-glow-top {
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(184, 227, 255, 0.06) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ambient-glow-bottom {
+  position: absolute;
+  bottom: -100px;
+  left: -100px;
+  width: 500px;
+  height: 500px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(184, 227, 255, 0.04) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cinematic-shadow {
+  box-shadow: 0 0 80px -20px rgba(184, 227, 255, 0.1);
+}
+
+/* Hide scrollbar but allow scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
